@@ -1,0 +1,39 @@
+# IDEs
+.idea/
+.settings/
+.vscode/
+*.iml
+
+# Node / JS
+node_modules/
+dist/
+
+# Java
+target/
+*.class
+*.jar
+*.war
+
+# Python
+__pycache__/
+*.py[cod]
+*.class
+venv/
+env/
+.env
+
+# YOLO Weights / Large Files
+voltpark-edge/models/*.pt
+voltpark-edge/models/*.onnx
+voltpark-edge/models/*.weights
+
+# Test Data
+voltpark-load-tests/resources/*.csv
+voltpark-load-tests/resources/*.json
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

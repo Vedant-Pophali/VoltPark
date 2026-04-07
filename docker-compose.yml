@@ -1,0 +1,35 @@
+services:
+  voltpark-postgres:
+    image: postgres:15-alpine
+    container_name: voltpark-postgres
+    # We map host port 5433 to container 5432 to avoid conflict with native Postgres 17
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: voltpark_user
+      POSTGRES_PASSWORD: voltpark_password
+      POSTGRES_DB: voltpark
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - voltpark-network
+    restart: unless-stopped
+
+  voltpark-redis:
+    image: redis:7-alpine
+    container_name: voltpark-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - voltpark-network
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  redis-data:
+
+networks:
+  voltpark-network:
+    driver: bridge

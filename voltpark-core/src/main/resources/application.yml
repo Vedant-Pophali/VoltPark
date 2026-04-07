@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: voltpark-core
+
+  # Database Connectivity (Mapped to Docker port 5433 to avoid host conflicts)
+  datasource:
+    url: jdbc:postgresql://localhost:5433/voltpark
+    username: voltpark_user
+    password: voltpark_password
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 5
+
+  # Redis Connectivity
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  # JPA & Hibernate Settings
+  jpa:
+    open-in-view: false
+    hibernate:
+      # NEVER update schema in production/modulith, let Liquibase handle it
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Liquibase Configuration
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.xml
+
+server:
+  port: 8080
+
+# Logging
+logging:
+  level:
+    org.springframework.web: INFO
+    com.voltpark: DEBUG
+    org.hibernate.SQL: DEBUG
+
+application:
+  security:
+    jwt:
+      secret-key: ${JWT_SECRET_KEY:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+      expiration: 86400000 # 1 day
